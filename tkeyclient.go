@@ -104,7 +104,8 @@ const (
 	UDIPIDEngSample         = 0 // XXX Also used for development purposes
 	UDIPIDAcrab             = 1
 	UDIPIDBellatrix         = 2
-	UDIPIDCastor            = 3
+	UDIPIDCastorTK1Q        = 3
+	UDIPIDCastorTK11        = 4
 	UDIPIDBellatrixUnlocked = 8
 
 	ErrUnsupported = constError("unsupported")
@@ -682,7 +683,8 @@ func (tk TillitisKey) loadApp(size int, secretPhrase []byte, pid uint8) error {
 		// the WithFullUss() option function or we have
 		// identified a Castor.
 		switch pid {
-		case UDIPIDCastor:
+		case UDIPIDCastorTK1Q:
+		case UDIPIDCastorTK11:
 			copy(tx[7:], uss[:])
 
 		case UDIPIDEngSample:
