@@ -1,5 +1,9 @@
 # Release notes
 
+## Upcomming
+
+- Add product ID support for TK1Q, TK1-1 and TK1 Unlocked Castor.
+
 ## v1.4.0
 
 This release adds support for the newer features in the Castor version
