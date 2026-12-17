@@ -52,17 +52,25 @@ type Cmd interface {
 }
 
 var (
-	cmdGetNameVersion   = fwCmd{0x01, "cmdGetNameVersion", CmdLen1}
-	rspGetNameVersion   = fwCmd{0x02, "rspGetNameVersion", CmdLen32}
-	cmdLoadApp          = fwCmd{0x03, "cmdLoadApp", CmdLen128}
-	rspLoadApp          = fwCmd{0x04, "rspLoadApp", CmdLen4}
-	cmdLoadAppData      = fwCmd{0x05, "cmdLoadAppData", CmdLen128}
-	rspLoadAppData      = fwCmd{0x06, "rspLoadAppData", CmdLen4}
-	rspLoadAppDataReady = fwCmd{0x07, "rspLoadAppDataReady", CmdLen128}
-	cmdGetUDI           = fwCmd{0x08, "cmdGetUDI", CmdLen1}
-	rspGetUDI           = fwCmd{0x09, "rspGetUDI", CmdLen32}
-	cmdReset            = fwCmd{0xfe, "cmdReset", CmdLen128}
-	appCmdReset         = appCmd{0xfe, "appCmdReset", CmdLen128}
+	// Deprecated: use cmdGetNameVersion
+	cmdGetNameVersionDeprecated = fwCmd{0x01, "cmdGetNameVersionDeprecated", CmdLen1}
+	// Deprecated: use rspGetNameVersion
+	rspGetNameVersionDeprecated = fwCmd{0x02, "rspGetNameVersionDeprecated", CmdLen32}
+	cmdLoadApp                  = fwCmd{0x03, "cmdLoadApp", CmdLen128}
+	rspLoadApp                  = fwCmd{0x04, "rspLoadApp", CmdLen4}
+	cmdLoadAppData              = fwCmd{0x05, "cmdLoadAppData", CmdLen128}
+	rspLoadAppData              = fwCmd{0x06, "rspLoadAppData", CmdLen4}
+	rspLoadAppDataReady         = fwCmd{0x07, "rspLoadAppDataReady", CmdLen128}
+	cmdGetUDI                   = fwCmd{0x08, "cmdGetUDI", CmdLen1}
+	rspGetUDI                   = fwCmd{0x09, "rspGetUDI", CmdLen32}
+
+	// stadardised commands below
+	cmdGetNameVersion    = fwCmd{0xfd, "cmdGetNameVersion", CmdLen1}
+	rspGetNameVersion    = fwCmd{0xfd, "rspGetNameVersion", CmdLen32}
+	appCmdGetNameVersion = appCmd{0xfd, "appCmdGetNameVersion", CmdLen1}
+	appRspGetNameVersion = appCmd{0xfd, "appRspGetNameVersion", CmdLen32}
+	cmdReset             = fwCmd{0xfe, "cmdReset", CmdLen128}
+	appCmdReset          = appCmd{0xfe, "appCmdReset", CmdLen128}
 )
 
 type fwCmd struct {

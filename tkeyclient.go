@@ -382,21 +382,23 @@ func (tk TillitisKey) SetReadTimeoutNoErr(seconds int) {
 }
 
 type NameVersion struct {
-	Name0   string
-	Name1   string
-	Version uint32
+	Name0           string
+	Name1           string
+	Version         uint32
+	PlatformVersion uint32
 }
 
 func (n *NameVersion) Unpack(raw []byte) {
-	n.Name0 = fmt.Sprintf("%c%c%c%c", raw[0], raw[1], raw[2], raw[3])
-	n.Name1 = fmt.Sprintf("%c%c%c%c", raw[4], raw[5], raw[6], raw[7])
+	n.Name0 = string(raw[0:4])
+	n.Name1 = string(raw[4:8])
 	n.Version = binary.LittleEndian.Uint32(raw[8:12])
+	n.PlatformVersion = binary.LittleEndian.Uint32(raw[12:16])
 }
 
-// GetNameVersion gets the name and version from the TKey firmware.
-func (tk TillitisKey) GetNameVersion() (*NameVersion, error) {
-	id := 2
-	tx, err := NewFrameBuf(cmdGetNameVersion, id)
+// getNameVersion sends the NameVersion cmd and waits for the
+// NameVersion response rsp, expected on the same frame ID.
+func (tk TillitisKey) getNameVersion(cmd Cmd, rsp Cmd, id int) (*NameVersion, error) {
+	tx, err := NewFrameBuf(cmd, id)
 	if err != nil {
 		return nil, err
 	}
@@ -409,7 +411,8 @@ func (tk TillitisKey) GetNameVersion() (*NameVersion, error) {
 	tk.SetReadTimeoutNoErr(2)
 	defer tk.SetReadTimeoutNoErr(0)
 
-	rx, _, err := tk.ReadFrame(rspGetNameVersion, id)
+	rx, _, err := tk.ReadFrame(rsp, id)
+	Dump("getNameVersion rx", rx)
 	if err != nil {
 		return nil, fmt.Errorf("ReadFrame: %w", err)
 	}
@@ -418,6 +421,20 @@ func (tk TillitisKey) GetNameVersion() (*NameVersion, error) {
 	nameVer.Unpack(rx[2:])
 
 	return nameVer, nil
+}
+
+// GetNameVersion gets the name and version from the TKey firmware.
+func (tk TillitisKey) GetNameVersion() (*NameVersion, error) {
+	if tk.CanRemoteClose {
+		return tk.getNameVersion(cmdGetNameVersion, rspGetNameVersion, 2)
+	}
+	return tk.getNameVersion(cmdGetNameVersionDeprecated, rspGetNameVersionDeprecated, 2)
+}
+
+// GetAppNameVersion gets the name and version from the device app
+// running on the TKey.
+func (tk TillitisKey) GetAppNameVersion() (*NameVersion, error) {
+	return tk.getNameVersion(appCmdGetNameVersion, appRspGetNameVersion, 2)
 }
 
 // Firmware probe implemented as described in dev.tillitis.se/protocol.
