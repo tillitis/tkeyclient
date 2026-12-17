@@ -3,6 +3,8 @@
 ## Upcomming
 
 - Add product ID support for TK1Q, TK1-1 and TK1 Unlocked Castor.
+- Add support for the common app request GetAppNameVersion().
+- Extends NameVersion with a platform version.
 
 ## v1.4.0
 

@@ -61,8 +61,12 @@ var (
 	rspLoadAppDataReady = fwCmd{0x07, "rspLoadAppDataReady", CmdLen128}
 	cmdGetUDI           = fwCmd{0x08, "cmdGetUDI", CmdLen1}
 	rspGetUDI           = fwCmd{0x09, "rspGetUDI", CmdLen32}
-	cmdReset            = fwCmd{0xfe, "cmdReset", CmdLen128}
-	appCmdReset         = appCmd{0xfe, "appCmdReset", CmdLen128}
+
+	// stadardised commands below
+	appCmdGetNameVersion = appCmd{0xfd, "appCmdGetNameVersion", CmdLen1}
+	appRspGetNameVersion = appCmd{0xfd, "appRspGetNameVersion", CmdLen32}
+	cmdReset             = fwCmd{0xfe, "cmdReset", CmdLen128}
+	appCmdReset          = appCmd{0xfe, "appCmdReset", CmdLen128}
 )
 
 type fwCmd struct {
